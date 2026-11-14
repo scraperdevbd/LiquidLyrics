@@ -1,0 +1,92 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "LiquidLyrics",
+  "version": "2.0.0",
+  "identifier": "fun.scraperdevbd.liquidlyrics",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "LiquidLyrics",
+        "width": 1280,
+        "height": 820,
+        "minWidth": 1040,
+        "minHeight": 680,
+        "center": true,
+        "decorations": false,
+        "transparent": false,
+        "resizable": true,
+        "shadow": true,
+        "backgroundColor": "#050508",
+        "visible": false,
+        "theme": "Dark"
+      },
+      {
+        "label": "splash",
+        "title": "LiquidLyrics",
+        "width": 520,
+        "height": 320,
+        "center": true,
+        "decorations": false,
+        "transparent": false,
+        "resizable": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "shadow": true,
+        "backgroundColor": "#050508",
+        "visible": true,
+        "url": "index.html#/splash"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' asset: http://asset.localhost data: blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' ipc: http://ipc.localhost https://lrclib.net https://fonts.googleapis.com https://fonts.gstatic.com; media-src 'self' data: blob:",
+      "capabilities": ["default"]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "createUpdaterArtifacts": false,
+    "publisher": "ScraperDev BD",
+    "copyright": "Copyright (c) 2026 ScraperDev BD. All rights reserved.",
+    "category": "Music",
+    "shortDescription": "Your Music. Your Moments.",
+    "longDescription": "LiquidLyrics is a premium animated desktop lyrics overlay for Windows. It detects music playing in Spotify and other media players, finds synchronized lyrics, and displays them in a beautiful, fully customizable floating overlay.",
+    "homepage": "https://scraperdevbd.fun",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "resources": [],
+    "windows": {
+      "certificateThumbprint": null,
+      "digestAlgorithm": "sha256",
+      "timestampUrl": "",
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper",
+        "silent": true
+      },
+      "nsis": {
+        "template": "windows/installer/installer.nsi",
+        "headerImage": "windows/installer/header.bmp",
+        "sidebarImage": "windows/installer/sidebar.bmp",
+        "installerIcon": "icons/icon.ico",
+        "uninstallerIcon": "icons/icon.ico",
+        "installMode": "both",
+        "languages": ["English"],
+        "displayLanguageSelector": false,
+        "compression": "lzma",
+        "startMenuFolder": "LiquidLyrics",
+        "installerHooks": "./windows/hooks.nsh"
+      }
+    }
+  }
+}

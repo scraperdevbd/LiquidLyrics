@@ -1,0 +1,56 @@
+[package]
+name = "liquidlyrics"
+version = "2.0.0"
+description = "LiquidLyrics — Your Music. Your Moments. Premium animated desktop lyrics."
+authors = ["ScraperDev BD"]
+edition = "2021"
+rust-version = "1.77"
+default-run = "liquidlyrics"
+
+[lib]
+name = "liquidlyrics_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.7", features = [] }
+
+[dependencies]
+tauri = { version = "2.12", features = ["tray-icon", "image-png"] }
+tauri-plugin-single-instance = "2.5"
+tauri-plugin-global-shortcut = "2.4"
+tauri-plugin-autostart = "2.7"
+tauri-plugin-notification = "2.8"
+tauri-plugin-opener = "2.7"
+tauri-plugin-dialog = "2.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.42", features = ["bundled"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+tokio = { version = "1", features = ["time", "sync"] }
+parking_lot = "0.12"
+anyhow = "1"
+thiserror = "2"
+sha2 = "0.10"
+base64 = "0.22"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
+uuid = { version = "1", features = ["v4"] }
+pollster = "0.4"
+window-vibrancy = "0.8"
+windows = { version = "0.62", features = [
+    "Foundation",
+    "Foundation_Collections",
+    "Media",
+    "Media_Control",
+    "Storage_Streams",
+    "Win32_System_WinRT",
+    "Win32_System_Com",
+    "Win32_Foundation",
+] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true
+

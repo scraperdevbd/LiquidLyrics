@@ -1,0 +1,24 @@
+<svg width="1600" height="420" viewBox="0 0 1600 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="mark" x1="140" y1="100" x2="320" y2="320" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#DCE2FF"/>
+      <stop offset="0.5" stop-color="#9AA6FF"/>
+      <stop offset="1" stop-color="#59E2CE"/>
+    </linearGradient>
+    <linearGradient id="text" x1="380" y1="150" x2="900" y2="290" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#C9CEF4"/>
+    </linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="1600" height="420" rx="48" fill="#07070C"/>
+  <rect width="1600" height="420" rx="48" fill="url(#text)" fill-opacity="0.02"/>
+  <path d="M158 128 C 184 234 214 288 232 316 C 250 288 280 234 306 128"
+        stroke="url(#mark)" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+  <path d="M158 128 C 184 234 214 288 232 316 C 250 288 280 234 306 128"
+        stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="286" cy="96" r="20" fill="#EAF0FF"/>
+  <circle cx="292" cy="90" r="20" fill="#07070C"/>
+  <text x="380" y="248" font-family="Inter, 'Segoe UI', sans-serif" font-size="104" font-weight="700" letter-spacing="6" fill="url(#text)">LIQUIDLYRICS</text>
+  <text x="386" y="306" font-family="Inter, 'Segoe UI', sans-serif" font-size="30" font-weight="500" letter-spacing="7" fill="#8C93AE">YOUR MUSIC. YOUR MOMENTS.</text>
+</svg>

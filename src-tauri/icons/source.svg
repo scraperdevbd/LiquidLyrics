@@ -1,0 +1,59 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="140" y1="80" x2="900" y2="960" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0D0E18"/>
+      <stop offset="1" stop-color="#040407"/>
+    </linearGradient>
+    <radialGradient id="aurora" cx="0" cy="0" r="1" gradientTransform="translate(600 330) rotate(120) scale(560)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6E7CFF" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#6E7CFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="aurora2" cx="0" cy="0" r="1" gradientTransform="translate(330 760) rotate(-40) scale(460)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4FE0CB" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#4FE0CB" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="v" x1="360" y1="330" x2="690" y2="720" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#DCE2FF"/>
+      <stop offset="0.5" stop-color="#9AA6FF"/>
+      <stop offset="1" stop-color="#59E2CE"/>
+    </linearGradient>
+    <linearGradient id="moon" x1="690" y1="210" x2="820" y2="350" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EAF0FF"/>
+      <stop offset="1" stop-color="#8E9CFF"/>
+    </linearGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="14" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <mask id="crescentMask">
+      <rect width="1024" height="1024" fill="white"/>
+      <circle cx="800" cy="252" r="74" fill="black"/>
+    </mask>
+    <clipPath id="squircle">
+      <rect x="0" y="0" width="1024" height="1024" rx="238"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#squircle)">
+    <rect width="1024" height="1024" fill="url(#bg)"/>
+    <rect width="1024" height="1024" fill="url(#aurora)"/>
+    <rect width="1024" height="1024" fill="url(#aurora2)"/>
+    <ellipse cx="512" cy="640" rx="300" ry="150" fill="#6574FF" fill-opacity="0.16" filter="url(#soft)"/>
+    <path d="M372 356 C 418 548 476 650 512 706 C 548 650 606 548 652 356"
+          stroke="url(#v)" stroke-width="72" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+    <path d="M372 356 C 418 548 476 650 512 706 C 548 650 606 548 652 356"
+          stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="18" stroke-linecap="round"/>
+    <g mask="url(#crescentMask)">
+      <circle cx="740" cy="252" r="62" fill="url(#moon)" filter="url(#glow)"/>
+    </g>
+    <circle cx="676" cy="180" r="9" fill="#7BFFE4" fill-opacity="0.9"/>
+    <circle cx="330" cy="300" r="5" fill="#AEB8FF" fill-opacity="0.6"/>
+    <circle cx="760" cy="700" r="6" fill="#7BFFE4" fill-opacity="0.45"/>
+    <rect x="1" y="1" width="1022" height="1022" rx="237" stroke="white" stroke-opacity="0.08" stroke-width="2"/>
+  </g>
+</svg>

@@ -62,6 +62,12 @@ export const ANIMATION_PRESETS: AnimationPresetOption[] = [
   { value: "drift-focus", label: "Drift Focus", description: "Lines drift into focus from a wide depth field", category: "cinematic", durationMs: 900, easing: "cubic-bezier(0.22, 0.61, 0.36, 1)", scaleIntensity: 0.02, blurIntensity: 13, fadeIntensity: 0.82 },
   { value: "stagger-rise", label: "Stagger Rise", description: "Characters rise in sequence for a live feel", category: "text", durationMs: 660, easing: "cubic-bezier(0.22, 1, 0.36, 1)", scaleIntensity: 0.02, blurIntensity: 3, fadeIntensity: 0.4 },
   { value: "liquid-glow", label: "Liquid Glow", description: "A slow liquid shimmer with living glow", category: "smooth", durationMs: 780, easing: "cubic-bezier(0.25, 0.46, 0.45, 0.94)", scaleIntensity: 0.03, blurIntensity: 5, fadeIntensity: 0.62 },
+  { value: "prism-split", label: "Prism Split", description: "Chromatic RGB separation that snaps into crisp focus", category: "dynamic", durationMs: 480, easing: "cubic-bezier(0.16, 1, 0.3, 1)", scaleIntensity: 0.035, blurIntensity: 2, fadeIntensity: 0.55 },
+  { value: "ink-brush", label: "Ink Reveal", description: "Organic horizontal ink wipe with tracking settle", category: "text", durationMs: 680, easing: "cubic-bezier(0.22, 1, 0.36, 1)", scaleIntensity: 0.015, blurIntensity: 1, fadeIntensity: 0.5 },
+  { value: "gravity-drop", label: "Gravity Drop", description: "Weighted drop from above with a crisp physical settle", category: "dynamic", durationMs: 620, easing: "cubic-bezier(0.34, 1.38, 0.64, 1)", scaleIntensity: 0.04, blurIntensity: 3, fadeIntensity: 0.6 },
+  { value: "vinyl-groove", label: "Vinyl Groove", description: "Gentle rotational arc like a needle settling on wax", category: "smooth", durationMs: 740, easing: "cubic-bezier(0.22, 1, 0.36, 1)", scaleIntensity: 0.03, blurIntensity: 4, fadeIntensity: 0.65 },
+  { value: "horizon-slide", label: "Horizon Glide", description: "Past lines exit left while upcoming lines enter from right", category: "cinematic", durationMs: 640, easing: "cubic-bezier(0.16, 1, 0.3, 1)", scaleIntensity: 0.025, blurIntensity: 6, fadeIntensity: 0.7 },
+  { value: "pulse-beat", label: "Beat Sync", description: "Rhythmic active-line emphasis with tight surrounding dim", category: "dynamic", durationMs: 500, easing: "cubic-bezier(0.22, 1, 0.36, 1)", scaleIntensity: 0.06, blurIntensity: 2, fadeIntensity: 0.75 },
   { value: "custom", label: "Custom", description: "Use your own duration, easing and intensity", category: "smooth", durationMs: 600, easing: "cubic-bezier(0.16, 1, 0.3, 1)", scaleIntensity: 0.04, blurIntensity: 4, fadeIntensity: 0.5 },
 ];
 
@@ -191,6 +197,30 @@ export function presetTransform(
       return active
         ? `translate3d(0, -1px, 0) scale(${1 + scale * 0.28})`
         : `translate3d(0, ${vSign * away * 1.8}px, 0) scale(${Math.max(0.95, 1 - away * 0.006)})`;
+    case "prism-split":
+      return active
+        ? `translate3d(0, 0, 0) scale(${1 + scale * 0.4})`
+        : `translate3d(${vSign * away * 2}px, ${vSign * away * 1.2}px, 0) scale(${Math.max(0.94, 1 - away * 0.009)})`;
+    case "ink-brush":
+      return active
+        ? "translate3d(0, 0, 0) scale(1)"
+        : `translate3d(0, ${vSign * away * 1.5}px, 0) scale(0.98)`;
+    case "gravity-drop":
+      return active
+        ? `translate3d(0, 0, 0) scale(${1 + scale * 0.35})`
+        : `translate3d(0, ${vSign < 0 ? -away * 3.5 : away * 2.2}px, 0) scale(${Math.max(0.92, 1 - away * 0.01)})`;
+    case "vinyl-groove":
+      return active
+        ? `translate3d(0, 0, 0) rotate(0deg) scale(${1 + scale * 0.3})`
+        : `translate3d(${vSign * away * 3}px, ${vSign * away * 1.6}px, 0) rotate(${vSign * Math.min(2.2, away * 0.55)}deg) scale(0.96)`;
+    case "horizon-slide":
+      return active
+        ? `translate3d(0, 0, 0) scale(${1 + scale * 0.25})`
+        : `translate3d(${vSign * Math.min(48, away * 16)}px, 0, 0) scale(${Math.max(0.93, 1 - away * 0.012)})`;
+    case "pulse-beat":
+      return active
+        ? `translate3d(0, 0, 0) scale(${1 + scale * 0.55})`
+        : `translate3d(0, ${vSign * away * 1.4}px, 0) scale(${Math.max(0.9, 1 - away * 0.014)})`;
     default:
       return undefined;
   }
@@ -227,6 +257,10 @@ export function presetFilter(
       return `blur(${Math.min(animation.blurIntensity, 0.5 + distance * 0.8)}px)`;
     case "liquid-glow":
       return `blur(${Math.min(animation.blurIntensity, 0.5 + distance * 0.7)}px)`;
+    case "horizon-slide":
+      return `blur(${Math.min(animation.blurIntensity, 0.8 + distance * 1.1)}px)`;
+    case "vinyl-groove":
+      return `blur(${Math.min(animation.blurIntensity, 0.4 + distance * 0.65)}px)`;
     default:
       return undefined;
   }
@@ -259,6 +293,10 @@ export function presetFade(animation: AnimationStyle, active: boolean, distance:
       return Math.max(0.04, 0.82 - away * 0.11);
     case "stagger-rise":
       return Math.max(0.06, 0.86 - away * 0.1);
+    case "pulse-beat":
+      return Math.max(0.03, 0.65 - away * 0.14);
+    case "horizon-slide":
+      return Math.max(0.02, 0.78 - away * 0.14);
     default:
       return Math.max(0.04, 0.88 - away * 0.11 * Math.max(0.5, animation.fadeIntensity));
   }
@@ -341,6 +379,18 @@ export function presetEffectClass(preset: AnimationPreset): string | undefined {
       return "vl-effect-stagger";
     case "liquid-glow":
       return "vl-effect-liquid-glow";
+    case "prism-split":
+      return "vl-effect-prism";
+    case "ink-brush":
+      return "vl-effect-ink";
+    case "gravity-drop":
+      return "vl-effect-gravity";
+    case "vinyl-groove":
+      return "vl-effect-vinyl";
+    case "horizon-slide":
+      return "vl-effect-horizon";
+    case "pulse-beat":
+      return "vl-effect-pulse-beat";
     default:
       return undefined;
   }

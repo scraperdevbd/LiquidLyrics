@@ -309,13 +309,11 @@ describe('Milestone 4: Distinct Section Visual Elements & Apple-Grade UI/UX', ()
     );
   });
 
-  it('M4.7d: Themes page features 3D interactive card tilt with glare sheen and live mini-preview switcher', () => {
+  it('M4.7d: Themes page features clean ThemeCard with hover elevation and live mini-preview switcher', () => {
     const content = fs.readFileSync(path.resolve(REPO_ROOT, 'src/pages/ThemesPage.tsx'), 'utf-8');
 
-    assert.ok(content.includes('ThemeTiltCard'), 'Must define ThemeTiltCard component');
-    assert.ok(content.includes('perspective(900px) rotateX('), 'Must compute 3D perspective rotation');
-    assert.ok(content.includes('tilt.gx'), 'Must compute dynamic specular glare coordinate X');
-    assert.ok(content.includes('tilt.gy'), 'Must compute dynamic specular glare coordinate Y');
+    assert.ok(content.includes('ThemeCard'), 'Must define ThemeCard component');
+    assert.ok(content.includes('hover:-translate-y-0.5'), 'Must provide subtle hover elevation');
 
     // Mini-preview switcher
     assert.ok(content.includes('previewSampleId'), 'Must maintain live mini-preview switcher state');

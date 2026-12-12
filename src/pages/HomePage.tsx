@@ -20,7 +20,8 @@ import { useAppStore } from "../stores/app";
 import { usePlaybackClock } from "../hooks/usePlaybackClock";
 import { CoverArt } from "../components/CoverArt";
 import { OverlayPreview } from "../components/overlay/OverlayPreview";
-import { Badge, Equalizer, SectionHeading } from "../components/ui";
+import { Badge, Equalizer, SectionHeading, Select } from "../components/ui";
+import { ANIMATION_PRESETS } from "../lib/animationPresets";
 import { lineIndexAt, plainLines } from "../lib/lyrics";
 import { cn, formatRelative, formatTime, greeting } from "../lib/utils";
 import { ipc } from "../services/ipc";
@@ -32,7 +33,11 @@ export function HomePage() {
   const lyrics = useAppStore((state) => state.lyrics);
   const status = useAppStore((state) => state.lyricsStatus);
   const overlay = useAppStore((state) => state.overlay);
+  const themes = useAppStore((state) => state.themes);
   const history = useAppStore((state) => state.history);
+  const updateSettings = useAppStore((state) => state.updateSettings);
+  const replaceSettings = useAppStore((state) => state.replaceSettings);
+  const showToast = useAppStore((state) => state.showToast);
   const position = usePlaybackClock();
 
   const activeIndex = lineIndexAt(lyrics, position, settings.lyrics.offsetMs);
@@ -72,10 +77,9 @@ export function HomePage() {
       />
 
       <div className="grid grid-cols-12 gap-5">
-        <section className="relative col-span-12 overflow-hidden rounded-[22px] border border-white/[0.07] bg-[#0a0b12] p-0 xl:col-span-7">
+        <section className="relative col-span-12 overflow-hidden rounded-[20px] border border-white/[0.07] bg-[#0a0b12] p-0 xl:col-span-7">
           <div className="pointer-events-none absolute inset-0">
-            <div className="absolute -right-16 -top-24 h-[320px] w-[320px] rounded-full bg-[radial-gradient(circle,rgba(142,156,255,0.16),transparent_65%)] blur-2xl" />
-            <div className="absolute -bottom-20 left-8 h-[220px] w-[220px] rounded-full bg-[radial-gradient(circle,rgba(99,226,208,0.09),transparent_65%)] blur-2xl" />
+            <div className="absolute -right-20 -top-24 h-[260px] w-[260px] rounded-full bg-[radial-gradient(circle,rgba(142,156,255,0.09),transparent_68%)]" />
           </div>
 
           <div className="relative flex h-full flex-col">
@@ -268,6 +272,72 @@ export function HomePage() {
           </div>
         </div>
       </div>
+
+      <section className="panel p-4">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+          <div>
+            <div className="mb-1.5 text-[10px] font-[550] uppercase tracking-[0.14em] text-[#666c81]">Quick Theme</div>
+            <Select
+              value={settings.themeId}
+              onChange={(id) => {
+                ipc
+                  .applyTheme(id)
+                  .then((next) => {
+                    replaceSettings(next);
+                    const t = themes.find((item) => item.id === id);
+                    if (t) showToast({ tone: "success", title: "Theme applied", message: t.name });
+                  })
+                  .catch(() => undefined);
+              }}
+              options={themes.map((t) => ({ value: t.id, label: t.name, group: t.builtin ? "Built-in" : "Custom" }))}
+            />
+          </div>
+          <div>
+            <div className="mb-1.5 text-[10px] font-[550] uppercase tracking-[0.14em] text-[#666c81]">Lyric Motion</div>
+            <Select
+              value={settings.style.animation.preset}
+              onChange={(preset) => {
+                const match = ANIMATION_PRESETS.find((p) => p.value === preset);
+                if (!match) return;
+                updateSettings({
+                  style: {
+                    animation: {
+                      preset: match.value,
+                      durationMs: match.durationMs,
+                      easing: match.easing,
+                      scaleIntensity: match.scaleIntensity,
+                      blurIntensity: match.blurIntensity,
+                      fadeIntensity: match.fadeIntensity,
+                    },
+                  },
+                });
+              }}
+              options={ANIMATION_PRESETS.filter((p) => p.value !== "custom").map((p) => ({
+                value: p.value,
+                label: p.label,
+                group: p.category.charAt(0).toUpperCase() + p.category.slice(1),
+              }))}
+            />
+          </div>
+          <div>
+            <div className="mb-1.5 text-[10px] font-[550] uppercase tracking-[0.14em] text-[#666c81]">Ambient Effect</div>
+            <Select
+              value={settings.style.background.effect ?? "none"}
+              onChange={(effect) => updateSettings({ style: { background: { effect } } })}
+              options={[
+                { value: "none", label: "None — Clean & Pure" },
+                { value: "aura", label: "Album Aura — Dual Glow" },
+                { value: "aurora-wave", label: "Aurora Ribbon — Silk Wave" },
+                { value: "starfield", label: "Starfield Drift — Deep Space" },
+                { value: "spectrum", label: "Audio Spectrum — Reactive Bars" },
+                { value: "film-grain", label: "Analog Grain — Editorial" },
+                { value: "scanlines", label: "CRT Scanlines — Retro" },
+                { value: "spotlight", label: "Stage Spotlight — Focus" },
+              ]}
+            />
+          </div>
+        </div>
+      </section>
 
       <div className="grid grid-cols-12 gap-5">
         <section className="panel col-span-12 p-5 lg:col-span-7">

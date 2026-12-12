@@ -126,8 +126,7 @@ export function NowPlayingPage() {
         <div className="grid grid-cols-12 gap-6">
           <section className="col-span-12 lg:col-span-5">
             {/* Apple-grade Translucent Glass Card */}
-            <div className="panel relative overflow-hidden rounded-[24px] border border-white/[0.08] bg-[#0b0d18]/60 p-6 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.7)] backdrop-blur-2xl">
-              <div className="pointer-events-none absolute -right-12 -top-16 h-56 w-56 rounded-full bg-[#8e9cff]/15 blur-3xl" />
+            <div className="panel relative overflow-hidden rounded-[22px] border border-white/[0.08] bg-[#0b0d18]/65 p-6 shadow-[0_20px_56px_-18px_rgba(0,0,0,0.72)] backdrop-blur-2xl">
 
               {/* 3D Rotating Vinyl Record Sleeve Effect */}
               <div
@@ -392,13 +391,13 @@ export function NowPlayingPage() {
             )}
 
             <div className="border-t border-white/[0.055] bg-black/10 px-5 py-3">
-              <div className="flex items-center justify-between gap-4">
-                <div className="flex items-center gap-2 text-[10px] text-[#656b80]">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-2 text-[10.5px] text-[#656b80]">
                   <Timer size={12} />
                   <span>Offset</span>
-                  <span className="tabular text-[#aeb4c9]">{formatSigned(settings.lyrics.offsetMs)}</span>
+                  <span className="tabular font-[550] text-[#c7cdff]">{formatSigned(settings.lyrics.offsetMs)}</span>
                 </div>
-                <div className="flex flex-1 items-center gap-3">
+                <div className="flex min-w-[140px] flex-1 items-center gap-2.5">
                   <span className="text-[9px] text-[#4e5468]">-2s</span>
                   <Slider
                     value={settings.lyrics.offsetMs}
@@ -409,18 +408,30 @@ export function NowPlayingPage() {
                   />
                   <span className="text-[9px] text-[#4e5468]">+2s</span>
                 </div>
-                <button
-                  type="button"
-                  className="btn btn-xs"
-                  disabled={settings.lyrics.offsetMs === 0}
-                  onClick={() => setOffset(0)}
-                >
-                  Reset
-                </button>
+                <div className="flex items-center gap-1">
+                  {[-100, -50, 50, 100].map((delta) => (
+                    <button
+                      key={delta}
+                      type="button"
+                      className="btn btn-xs px-2 text-[10px] tabular"
+                      onClick={() => setOffset(Math.max(-2000, Math.min(2000, settings.lyrics.offsetMs + delta)))}
+                    >
+                      {delta > 0 ? `+${delta}` : delta}
+                    </button>
+                  ))}
+                  <button
+                    type="button"
+                    className="btn btn-xs"
+                    disabled={settings.lyrics.offsetMs === 0}
+                    onClick={() => setOffset(0)}
+                  >
+                    Reset
+                  </button>
+                </div>
               </div>
-              <div className="mt-1 flex items-center gap-1.5 text-[9px] text-[#4e5468]">
+              <div className="mt-1 flex items-center gap-1.5 text-[9.5px] text-[#555b70]">
                 <Wand2 size={10} />
-                Positive values reveal lyrics earlier. Click a line to seek to it.
+                Positive values reveal lyrics earlier. Click any line to jump there.
               </div>
             </div>
           </div>

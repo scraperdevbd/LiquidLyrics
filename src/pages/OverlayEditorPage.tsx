@@ -966,6 +966,45 @@ export function OverlayEditorPage() {
                     </div>
                   )}
 
+                  <div className="border-t border-white/[0.055] pt-4">
+                    <div className="mb-2 flex items-center justify-between">
+                      <span className="text-[12px] font-[540] text-[#c3c8d9]">Ambient effect</span>
+                      <span className="text-[10px] text-[#6d738a]">Layered visual atmosphere</span>
+                    </div>
+                    <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+                      {(
+                        [
+                          { value: "none", label: "None", hint: "Clean" },
+                          { value: "aura", label: "Album Aura", hint: "Dual glow" },
+                          { value: "aurora-wave", label: "Aurora", hint: "Silk wave" },
+                          { value: "starfield", label: "Starfield", hint: "Drift" },
+                          { value: "spectrum", label: "Spectrum", hint: "Audio bars" },
+                          { value: "film-grain", label: "Film Grain", hint: "Analog" },
+                          { value: "scanlines", label: "Scanlines", hint: "CRT" },
+                          { value: "spotlight", label: "Spotlight", hint: "Stage" },
+                        ] as const
+                      ).map((fx) => {
+                        const active = (background.effect ?? "none") === fx.value;
+                        return (
+                          <button
+                            key={fx.value}
+                            type="button"
+                            onClick={() => patchBackground({ effect: fx.value })}
+                            className={cn(
+                              "flex items-center justify-between rounded-[9px] border px-2.5 py-2 text-left transition-colors",
+                              active
+                                ? "border-[#8e9cff]/45 bg-[#8e9cff]/12 text-[#dde2ff]"
+                                : "border-white/[0.06] bg-white/[0.02] text-[#a4aac0] hover:border-white/[0.14] hover:bg-white/[0.04]",
+                            )}
+                          >
+                            <span className="truncate text-[11px] font-[540]">{fx.label}</span>
+                            <span className="ml-1 shrink-0 text-[9px] text-[#6d738a]">{fx.hint}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
                   <div className="grid grid-cols-1 gap-x-6 border-t border-white/[0.055] pt-3 lg:grid-cols-2">
                     <SettingRow title="Border" hint="Subtle frame around the overlay">
                       <Switch checked={background.border} onChange={(value) => patchBackground({ border: value })} />

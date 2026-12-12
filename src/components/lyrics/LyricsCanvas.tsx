@@ -9,6 +9,7 @@ import {
   type CSSProperties,
 } from "react";
 import { Music2, Radio } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
 import type {
   AnimationStyle,
   LyricLayout,
@@ -514,6 +515,12 @@ export function LyricsCanvas({
   const artist = media.artist || lyrics?.artist || "";
   const album = media.album || lyrics?.album || "";
 
+  const effect = background.effect ?? "none";
+  const fxStyle = {
+    "--vl-fx-a": typography.gradientText ? typography.gradientFrom : typography.activeColor,
+    "--vl-fx-b": typography.gradientText ? typography.gradientTo : background.gradientFrom,
+  } as CSSProperties;
+
   return (
     <div
       className={cn("vl-overlay-root", className)}
@@ -521,7 +528,7 @@ export function LyricsCanvas({
       data-reduce-motion={settings.behavior.reduceMotion}
     >
       <div className={cn("vl-frame", (showFrame && !isPureHud) && "grain")} style={frameStyle}>
-        <div className="vl-bg" style={backgroundStyle}>
+        <div className="vl-bg" style={{ ...backgroundStyle, ...fxStyle }}>
           {isTransparent && hasGlassBackdrop && (
             <div
               className="absolute inset-0"
@@ -587,17 +594,41 @@ export function LyricsCanvas({
               style={{ background: "radial-gradient(ellipse at center, transparent 32%, rgba(0,0,0,0.52) 100%)" }}
             />
           )}
+          {effect === "aura" && <div className="vl-fx-aura" />}
+          {effect === "aurora-wave" && <div className="vl-fx-aurora" />}
+          {effect === "starfield" && <div className="vl-fx-starfield" />}
+          {effect === "film-grain" && <div className="vl-fx-grain" />}
+          {effect === "scanlines" && <div className="vl-fx-scanlines" />}
+          {effect === "spotlight" && <div className="vl-fx-spotlight" />}
+          {effect === "spectrum" && (
+            <div className="vl-fx-spectrum" aria-hidden>
+              {Array.from({ length: 18 }).map((_, i) => (
+                <span
+                  key={i}
+                  style={{
+                    animationDelay: `${(i % 6) * 0.14}s`,
+                    animationDuration: `${0.68 + (i % 5) * 0.13}s`,
+                    animationPlayState: playing && motionOn ? "running" : "paused",
+                  }}
+                />
+              ))}
+            </div>
+          )}
         </div>
 
         {headerVisible && (
-          <div
-            className="relative z-[1] flex items-center gap-3"
-            style={{
-              marginBottom: 10,
-              opacity: 0.92,
-              filter: isPureHud ? "drop-shadow(0 2px 4px rgba(0,0,0,0.85))" : undefined,
-            }}
-          >
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={media.trackKey || `${title}|${artist}`}
+              initial={motionOn ? { opacity: 0, y: 4 } : false}
+              animate={{ opacity: 0.92, y: 0, transition: { duration: 0.24, ease: [0.16, 1, 0.3, 1] } }}
+              exit={motionOn ? { opacity: 0, y: -4, transition: { duration: 0.14 } } : undefined}
+              className="relative z-[1] flex items-center gap-3"
+              style={{
+                marginBottom: 10,
+                filter: isPureHud ? "drop-shadow(0 2px 4px rgba(0,0,0,0.85))" : undefined,
+              }}
+            >
             {layout.showArtwork && (
               <CoverArt
                 artwork={media.artwork}
@@ -641,7 +672,8 @@ export function LyricsCanvas({
                 {lyrics.instrumental ? "Instrumental" : "Plain lyrics"}
               </span>
             )}
-          </div>
+            </motion.div>
+          </AnimatePresence>
         )}
 
         <div ref={viewportRef} className="vl-lyrics" style={{ position: "relative", flex: 1, minHeight: 0 }}>

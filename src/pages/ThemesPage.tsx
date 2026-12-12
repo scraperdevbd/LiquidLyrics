@@ -23,7 +23,7 @@ import type { Settings, Theme } from "../types";
 
 type Filter = "all" | "builtin" | "custom";
 
-function ThemeTiltCard({
+function ThemeCard({
   theme,
   active,
   working,
@@ -48,51 +48,20 @@ function ThemeTiltCard({
   onRename?: () => void;
   onDelete?: () => void;
 }) {
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50, hovering: false });
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const rx = -((y - rect.height / 2) / (rect.height / 2)) * 6;
-    const ry = ((x - rect.width / 2) / (rect.width / 2)) * 6;
-    const gx = (x / rect.width) * 100;
-    const gy = (y / rect.height) * 100;
-    setTilt({ rx, ry, gx, gy, hovering: true });
-  };
-
-  const handleMouseLeave = () => {
-    setTilt({ rx: 0, ry: 0, gx: 50, gy: 50, hovering: false });
-  };
+  const effectLabel =
+    theme.style.background.effect && theme.style.background.effect !== "none"
+      ? ` · ${theme.style.background.effect}`
+      : "";
 
   return (
     <article
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
       className={cn(
-        "panel group relative overflow-hidden rounded-[22px] border transition-all duration-200",
+        "panel group relative overflow-hidden rounded-[18px] border transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5",
         active
-          ? "border-[#8e9cff]/45 shadow-[0_15px_35px_rgba(142,156,255,0.15)]"
-          : "border-white/[0.08] hover:border-white/[0.18] shadow-[0_10px_30px_rgba(0,0,0,0.5)]",
+          ? "border-[#8e9cff]/45 shadow-[0_12px_32px_-12px_rgba(142,156,255,0.22)]"
+          : "border-white/[0.07] hover:border-white/[0.16] shadow-[0_10px_28px_-14px_rgba(0,0,0,0.65)]",
       )}
-      style={{
-        transform: tilt.hovering
-          ? `perspective(900px) rotateX(${tilt.rx.toFixed(2)}deg) rotateY(${tilt.ry.toFixed(2)}deg) scale3d(1.015, 1.015, 1.015)`
-          : "perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)",
-        transformStyle: "preserve-3d",
-      }}
     >
-      {/* 3D Moving Specular Glare Sheen */}
-      {tilt.hovering && (
-        <div
-          className="pointer-events-none absolute inset-0 z-30 transition-opacity duration-150"
-          style={{
-            background: `radial-gradient(circle at ${tilt.gx}% ${tilt.gy}%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 40%, transparent 65%)`,
-          }}
-        />
-      )}
-
-      {/* Preview Section */}
       <div className="relative">
         <OverlayPreview
           settings={previewSettings}
@@ -116,9 +85,10 @@ function ThemeTiltCard({
             <h3 className="truncate text-[12.5px] font-[560] text-text">{theme.name}</h3>
             {theme.builtin && <Badge>Built-in</Badge>}
           </div>
-          <div className="mt-1 text-[9.5px] text-[#565c70]">
+          <div className="mt-1 truncate text-[10px] text-[#6a7086]">
             {theme.style.typography.fontFamily} · {theme.style.typography.fontSize}px ·{" "}
             {theme.style.animation.preset}
+            {effectLabel}
             {!theme.builtin && <> · saved {formatDate(theme.updatedAt)}</>}
           </div>
         </div>
@@ -451,7 +421,7 @@ export function ThemesPage() {
               const active = settings.themeId === theme.id;
               const working = busy === theme.id;
               return (
-                <ThemeTiltCard
+                <ThemeCard
                   key={theme.id}
                   theme={theme}
                   active={active}

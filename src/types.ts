@@ -39,7 +39,23 @@ export type AnimationPreset =
   | "drift-focus"
   | "stagger-rise"
   | "liquid-glow"
+  | "prism-split"
+  | "ink-brush"
+  | "gravity-drop"
+  | "vinyl-groove"
+  | "horizon-slide"
+  | "pulse-beat"
   | "custom";
+
+export type OverlayEffect =
+  | "none"
+  | "aura"
+  | "aurora-wave"
+  | "starfield"
+  | "spectrum"
+  | "film-grain"
+  | "scanlines"
+  | "spotlight";
 
 export interface Typography {
   fontFamily: string;
@@ -93,6 +109,7 @@ export interface BackgroundStyle {
   radius: number;
   padding: number;
   vignette: boolean;
+  effect?: OverlayEffect;
 }
 
 export interface AnimationStyle {

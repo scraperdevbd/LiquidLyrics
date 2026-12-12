@@ -187,6 +187,7 @@ pub struct BackgroundStyle {
     pub radius: f32,
     pub padding: f32,
     pub vignette: bool,
+    pub effect: String,
 }
 
 impl Default for BackgroundStyle {
@@ -207,6 +208,7 @@ impl Default for BackgroundStyle {
             radius: d_radius(),
             padding: 26.0,
             vignette: true,
+            effect: "none".into(),
         }
     }
 }
@@ -1513,6 +1515,118 @@ pub fn builtin_themes() -> Vec<Theme> {
     s.animation.preset = "cinematic-focus".into();
     list.push(theme("ultra-hud-transparent", "Ultra HUD Transparent", s));
 
+    // 65. Swiss Editorial
+    let mut s = OverlayStyle::default();
+    s.background.mode = "solid".into();
+    s.background.color = "#131315".into();
+    s.background.opacity = 0.94;
+    s.background.radius = 14.0;
+    s.background.border_color = "rgba(255,255,255,0.12)".into();
+    s.background.effect = "film-grain".into();
+    s.typography.font_family = "Instrument Serif".into();
+    s.typography.font_size = 44.0;
+    s.typography.font_weight = 400;
+    s.typography.letter_spacing = 0.2;
+    s.typography.active_color = "#F7F5EE".into();
+    s.typography.inactive_color = "#86847D".into();
+    s.typography.inactive_opacity = 0.45;
+    s.animation.preset = "ink-brush".into();
+    s.animation.duration_ms = 680;
+    list.push(theme("swiss-editorial", "Swiss Editorial", s));
+
+    // 66. Deep Space Nebula
+    let mut s = OverlayStyle::default();
+    s.background.mode = "gradient".into();
+    s.background.gradient_from = "#050714".into();
+    s.background.gradient_to = "#0E1028".into();
+    s.background.gradient_angle = 135.0;
+    s.background.opacity = 0.88;
+    s.background.border_color = "rgba(125,211,252,0.18)".into();
+    s.background.effect = "starfield".into();
+    s.typography.font_family = "Space Grotesk Variable".into();
+    s.typography.font_size = 38.0;
+    s.typography.font_weight = 600;
+    s.typography.gradient_text = true;
+    s.typography.gradient_from = "#E0F2FE".into();
+    s.typography.gradient_to = "#A5B4FC".into();
+    s.typography.inactive_color = "#64748B".into();
+    s.animation.preset = "horizon-slide".into();
+    s.animation.duration_ms = 620;
+    list.push(theme("deep-space-nebula", "Deep Space Nebula", s));
+
+    // 67. Tokyo CRT 1989
+    let mut s = OverlayStyle::default();
+    s.background.mode = "solid".into();
+    s.background.color = "#060908".into();
+    s.background.opacity = 0.92;
+    s.background.radius = 10.0;
+    s.background.border_color = "rgba(92,255,157,0.28)".into();
+    s.background.effect = "scanlines".into();
+    s.typography.font_family = "JetBrains Mono Variable".into();
+    s.typography.font_size = 32.0;
+    s.typography.font_weight = 600;
+    s.typography.letter_spacing = 0.4;
+    s.typography.active_color = "#5CFF9D".into();
+    s.typography.inactive_color = "#326B4B".into();
+    s.typography.shadow_color = "rgba(92,255,157,0.35)".into();
+    s.typography.shadow_blur = 16.0;
+    s.animation.preset = "prism-split".into();
+    s.animation.duration_ms = 460;
+    list.push(theme("tokyo-crt-1989", "Tokyo CRT 1989", s));
+
+    // 68. Velvet Stage
+    let mut s = OverlayStyle::default();
+    s.background.mode = "gradient".into();
+    s.background.gradient_from = "#160910".into();
+    s.background.gradient_to = "#090508".into();
+    s.background.opacity = 0.9;
+    s.background.border_color = "rgba(245,208,138,0.22)".into();
+    s.background.effect = "spotlight".into();
+    s.typography.font_family = "Playfair Display Variable".into();
+    s.typography.font_size = 40.0;
+    s.typography.font_weight = 600;
+    s.typography.active_color = "#F7DFAA".into();
+    s.typography.inactive_color = "#8C6F6D".into();
+    s.animation.preset = "vinyl-groove".into();
+    s.animation.duration_ms = 740;
+    list.push(theme("velvet-stage", "Velvet Stage", s));
+
+    // 69. Northern Aurora
+    let mut s = OverlayStyle::default();
+    s.background.mode = "glass".into();
+    s.background.color = "#061318".into();
+    s.background.opacity = 0.62;
+    s.background.blur = 28.0;
+    s.background.border_color = "rgba(94,234,212,0.24)".into();
+    s.background.effect = "aurora-wave".into();
+    s.typography.font_family = "Plus Jakarta Sans Variable".into();
+    s.typography.font_size = 38.0;
+    s.typography.font_weight = 650;
+    s.typography.gradient_text = true;
+    s.typography.gradient_from = "#5EEAD4".into();
+    s.typography.gradient_to = "#C4B5FD".into();
+    s.typography.inactive_color = "#7EA8A6".into();
+    s.animation.preset = "liquid-motion".into();
+    s.animation.duration_ms = 720;
+    list.push(theme("northern-aurora", "Northern Aurora", s));
+
+    // 70. Studio Pulse
+    let mut s = OverlayStyle::default();
+    s.background.mode = "solid".into();
+    s.background.color = "#0B0C10".into();
+    s.background.opacity = 0.88;
+    s.background.radius = 22.0;
+    s.background.border_color = "rgba(255,107,139,0.22)".into();
+    s.background.effect = "spectrum".into();
+    s.typography.font_family = "Outfit Variable".into();
+    s.typography.font_size = 39.0;
+    s.typography.font_weight = 700;
+    s.typography.active_color = "#FF7A99".into();
+    s.typography.inactive_color = "#777B8E".into();
+    s.animation.preset = "pulse-beat".into();
+    s.animation.duration_ms = 520;
+    list.push(theme("studio-pulse", "Studio Pulse", s));
+
     list
 }
 
@@ -1565,11 +1679,11 @@ mod tests {
     #[test]
     fn all_themes_are_distinct() {
         let themes = builtin_themes();
-        assert_eq!(themes.len(), 64);
+        assert_eq!(themes.len(), 70);
         let mut names: Vec<_> = themes.iter().map(|t| t.name.clone()).collect();
         names.sort();
         names.dedup();
-        assert_eq!(names.len(), 64);
+        assert_eq!(names.len(), 70);
     }
 
     #[test]

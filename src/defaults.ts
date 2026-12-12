@@ -81,6 +81,7 @@ const settings: Settings = {
       radius: 26,
       padding: 26,
       vignette: true,
+      effect: "none",
     },
     animation: {
       preset: "apple",
